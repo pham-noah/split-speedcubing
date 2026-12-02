@@ -411,7 +411,7 @@
       <div class="col" style="gap:6px;margin-top:8px">
         {#each progress as p (p.set)}
           <div class="row sp prow" style="padding:3px 0">
-            <span style="font-weight:700"
+            <span class="prow-t"
               >{p.set}{#if p.set === 'F2L'}
                 <span class="mu pc-only"> · 4 slots</span>{/if}</span
             >
@@ -422,7 +422,7 @@
                 `${p.fresh} new`,
               ].filter(Boolean).join(' · ')}</span>
           </div>
-          <div style="height:6px;border-radius:3px;background:#2A303B;overflow:hidden">
+          <div class="prow-track">
             <div style="height:100%;width:{((p.mastered / p.total) * 100).toFixed(1)}%;background:var(--good)"></div>
           </div>
         {/each}

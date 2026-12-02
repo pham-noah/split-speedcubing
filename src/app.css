@@ -653,8 +653,12 @@ main.page h2[id] {
   border: 2px solid var(--learn);
   background: var(--card);
 }
+/* `--bl` is the action colour — the pad, the checkbox, the new-scramble button. A mastered case was
+   drawn with it at 2px, so the one state with nothing left to do was the loudest mark in the grid,
+   while cases actually in flight sat behind the dark `--learn` edge. Done is now a hairline in the
+   green the progress bar already uses for mastered; in flight keeps the visible outline. */
 .cell.mastered {
-  border: 2px solid var(--bl);
+  border: 1px solid color-mix(in srgb, var(--good) 45%, var(--line));
   background: var(--card);
   color: var(--tx);
 }
@@ -2024,6 +2028,17 @@ nav > button.on svg {
 .t-head {
   align-items: flex-end;
   gap: 12px;
+}
+/* the set name is a label, not a figure: 600 like the rest of the chrome, and the track is a token so
+   it follows the AMOLED and high-contrast themes instead of staying #2a303b on black */
+.prow-t {
+  font-weight: 600;
+}
+.prow-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
 }
 .prow-n {
   font-size: 0.74rem;
