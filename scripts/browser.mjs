@@ -35,21 +35,26 @@ export const clickText = async (page, text, sel = 'button, label', ms = 5000) =>
   }
 };
 export async function seedData(page, json) {
-  // schema v2: settings and cards in kv['app'], each solve its own record in 'solves'
+  // schema v3: settings in kv['app'], each solve its own record in 'solves', each card its own in 'cards'.
+  // Opening at 2 was a downgrade error the moment the app started writing v3 — `npm run seed` and the
+  // store screenshots have been broken since; the version here has to track index.ts's DB_VERSION.
   await page.evaluate(async j => new Promise((res, rej) => {
-    const r = indexedDB.open('cube-trainer', 2);
+    const r = indexedDB.open('cube-trainer', 3);
     r.onupgradeneeded = () => {
       const db = r.result;
       if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
       if (!db.objectStoreNames.contains('solves')) db.createObjectStore('solves', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('cards')) db.createObjectStore('cards', { keyPath: 'id' });
     };
     r.onsuccess = () => {
       const db = r.result;
-      const { solves, ...meta } = JSON.parse(j);
-      const tx = db.transaction(['kv', 'solves'], 'readwrite');
+      const { solves, cards, ...meta } = JSON.parse(j);
+      const tx = db.transaction(['kv', 'solves', 'cards'], 'readwrite');
       tx.objectStore('kv').put(meta, 'app');
       const store = tx.objectStore('solves');
       for (const s of solves ?? []) store.put(s);
+      const cs = tx.objectStore('cards');
+      for (const [id, card] of Object.entries(cards ?? {})) cs.put({ ...card, id });
       tx.oncomplete = () => { db.close(); res(); };
       tx.onerror = () => rej(tx.error);
     };

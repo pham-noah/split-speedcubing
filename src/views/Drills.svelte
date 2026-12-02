@@ -303,25 +303,25 @@
         <PenaltyRow pen={results.at(-1)?.pen ?? ''} onpen={togglePen} ondelete={dropDrill} />
       {/if}
 
-      <div class="row stats-dock">
-        <div class="card">
-          <div class="mu">Last 10 average</div>
+      <div class="card stats-bar">
+        <div>
+          <span class="mu">Last 10 average</span>
           <b class="mono">{formatTime(mean(timed))}</b>
         </div>
         {#if twoStage}
-          <div class="card">
-            <div class="mu">{stage1Label} avg</div>
+          <div>
+            <span class="mu">{stage1Label} avg</span>
             <b class="mono">{formatTime(mean(okOnly.filter((d) => d.memo != null && d.pen !== 'DNF').map((d) => d.memo!)))}</b>
           </div>
         {/if}
         {#if mode === 'bld'}
-          <div class="card">
-            <div class="mu">Success</div>
+          <div>
+            <span class="mu">Success</span>
             <b class="mono">{recent.length ? Math.round((okOnly.length / recent.length) * 100) : 0}%</b>
           </div>
         {:else if !twoStage}
-          <div class="card">
-            <div class="mu">Drills done</div>
+          <div>
+            <span class="mu">Drills done</span>
             <b class="mono">{results.length}</b>
           </div>
         {/if}

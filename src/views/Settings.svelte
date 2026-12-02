@@ -230,7 +230,7 @@
   </nav>
 
   <section class="col" aria-labelledby="ap-h">
-    <h2 id="ap-h" style="margin:0;font-size:1.15rem">Appearance</h2>
+    <h2 id="ap-h">Appearance</h2>
     <div class="mu" id="theme-l">Theme</div>
     <div class="seg" role="group" aria-labelledby="theme-l">
       {#each [['midnight', 'Midnight'], ['amoled', 'AMOLED'], ['contrast', 'High contrast']] as [v, l] (v)}
@@ -263,7 +263,7 @@
   </section>
 
   <section class="col" aria-labelledby="tm-h">
-    <h2 id="tm-h" style="margin:0;font-size:1.15rem">Timer</h2>
+    <h2 id="tm-h">Timer</h2>
     <div class="mu" id="hold-l">Hold time before the timer is ready</div>
     <div class="seg" role="group" aria-labelledby="hold-l">
       {#each [150, 300, 500] as v (v)}<button
@@ -358,7 +358,7 @@
   </section>
 
   <section class="col" aria-labelledby="cube-h">
-    <h2 id="cube-h" style="margin:0;font-size:1.15rem">Cube colours</h2>
+    <h2 id="cube-h">Cube colours</h2>
     <div class="mu">Up, down, right, left, front, back — these are what the 3D cubes draw.</div>
     {#each ['U', 'D', 'R', 'L', 'F', 'B'] as f, i (f)}
       <label class="row sp card" style="min-height:52px">
@@ -387,7 +387,7 @@
   </section>
 
   <section class="col" aria-labelledby="walk-h">
-    <h2 id="walk-h" style="margin:0;font-size:1.15rem">Scramble walkthrough</h2>
+    <h2 id="walk-h">Scramble walkthrough</h2>
     <label class="row sp card"
       ><span>Play the scramble by itself</span><input
         type="checkbox"
@@ -408,7 +408,7 @@
   </section>
 
   <section class="col" aria-labelledby="tr-h">
-    <h2 id="tr-h" style="margin:0;font-size:1.15rem">Training</h2>
+    <h2 id="tr-h">Training</h2>
     <div class="mu" id="ret-l">Target recall for reviews (higher = more reviews)</div>
     <div class="seg" role="group" aria-labelledby="ret-l">
       {#each [0.8, 0.85, 0.9, 0.95] as v (v)}<button
@@ -420,7 +420,7 @@
   </section>
 
   <section class="card col" aria-labelledby="fs-h">
-    <h2 id="fs-h" style="margin:0;font-size:1.15rem">Personalise scheduling</h2>
+    <h2 id="fs-h">Personalise scheduling</h2>
     <div class="mu">
       Learns how fast <i>you</i> forget from your own training history and adjusts the review schedule to match. It runs on this device and only
       keeps the result if it predicts your recall better than the standard settings on cases it did not train on.
@@ -449,7 +449,7 @@
   </section>
 
   <section class="card col" aria-labelledby="pn-h">
-    <h2 id="pn-h" style="margin:0;font-size:1.15rem">Screen layout</h2>
+    <h2 id="pn-h">Screen layout</h2>
     <div class="mu">Hide anything you do not need.</div>
     {#each panelRows as [id, label] (id)}
       <label class="row sp" style="min-height:44px"
@@ -467,7 +467,7 @@
   <ImportPanel />
 
   <section class="col" aria-labelledby="bk-h">
-    <h2 id="bk-h" style="margin:0;font-size:1.15rem">Your data</h2>
+    <h2 id="bk-h">Your data</h2>
     <div class="mu">Everything is stored only on this device. Make a backup before switching phones.</div>
     {#if store.durable.persisted !== null}
       <div class="mu" style="color:{store.durable.persisted ? 'var(--mu2)' : 'var(--am)'}">
@@ -542,7 +542,7 @@
   </section>
 
   <section class="card col" aria-labelledby="ab-h">
-    <h2 id="ab-h" style="margin:0;font-size:1.15rem">About</h2>
+    <h2 id="ab-h">About</h2>
     <div class="mu">
       Split {__APP_VERSION__}. Free software under the GNU General Public License v3 or later: you may use, study, share and change it.
       Includes open-source components (see THIRD_PARTY_LICENSES.md in the source). No accounts, no tracking, no network access.

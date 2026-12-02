@@ -23,11 +23,11 @@
     F2L: 'Hold white on the bottom and green in front. The cross and the other three pairs are solved.',
     ZBLL: 'Last layer on top (yellow), F2L solved, edges oriented.',
   };
-  const DRILLS = [
-    { mode: 'cross' as const, label: 'Cross only, plan it in inspection' },
-    { mode: 'oll2' as const, label: '2-look OLL' },
-    { mode: 'pll2' as const, label: '2-look PLL' },
-    { mode: 'bld' as const, label: 'BLD memo timing' },
+  const DRILLS: { mode: 'cross' | 'oll2' | 'pll2' | 'bld'; label: string; meta?: string }[] = [
+    { mode: 'cross', label: 'Cross only', meta: 'plan it in inspection' },
+    { mode: 'oll2', label: '2-look OLL' },
+    { mode: 'pll2', label: '2-look PLL' },
+    { mode: 'bld', label: 'BLD memo timing' },
   ];
 
   let set = $state<CaseSet>('PLL');
@@ -358,23 +358,25 @@
 
     {#if store.shown('home.stats')}
       {#if week.n}
-        <div class="row">
-          <div class="card">
-            <div class="mu">Recognition</div>
-            <div class="mono" style="font-weight:800;font-size:1.5rem;margin-top:4px">{formatTime(week.recog)}</div>
-            <div class="mu">avg this week</div>
-          </div>
-          <div class="card">
-            <div class="mu">Execution</div>
-            <div class="mono" style="font-weight:800;font-size:1.5rem;margin-top:4px">{formatTime(week.exec)}</div>
-            <div class="mu">avg this week</div>
+        <!-- one card, two cells, the same shape as "Last 30 days" below it: the pair of cards said
+             "avg this week" twice, 12 px apart, and gave two measurements the weight of two subjects -->
+        <div class="card" aria-label="This week">
+          <div class="mu">This week</div>
+          <div class="row mstats" style="margin-top:8px;gap:10px">
+            <div style="flex:1">
+              <div class="mono" style="font-weight:800;font-size:1.3rem">{formatTime(week.recog)}</div>
+              <div class="mu">recognition avg</div>
+            </div>
+            <div style="flex:1">
+              <div class="mono" style="font-weight:800;font-size:1.3rem">{formatTime(week.exec)}</div>
+              <div class="mu">execution avg</div>
+            </div>
           </div>
         </div>
       {:else}
-        <!-- two identical cards holding one dash each, then a centred line explaining the dashes: with
-             nothing measured, one card can say what will appear here and when -->
-        <div class="card" aria-label="Recognition and execution averages">
-          <div class="mu">Recognition and execution</div>
+        <!-- nothing measured: one card that says what will appear here and when, not two cards of dashes -->
+        <div class="card" aria-label="This week">
+          <div class="mu">This week</div>
           <div style="margin-top:4px">No timed attempts this week yet. One training session fills both.</div>
         </div>
       {/if}
@@ -430,18 +432,22 @@
     {#if store.shown('home.drills')}
       <div class="mu">Quick drills</div>
       <div class="col">
-        <button class="btn row-btn" disabled={weakList.length === 0} onclick={() => start(true)}
-          >Weak spots, your slowest 10 {set} cases{weakList.length === 0 ? ' (train a few first)' : ''}</button
+        <button class="btn row-btn qd" disabled={weakList.length === 0} onclick={() => start(true)}
+          ><span>Weak spots</span><span class="qd-meta"
+            >{weakList.length ? `slowest ${weakList.length} ${set}` : 'train a few first'}</span
+          ></button
         >
-        <button class="btn row-btn" disabled={lapsedList.length === 0} onclick={() => start(false, true)}
-          >Lapsed, the {set} cases you got wrong{lapsedList.length === 0 ? ' (none yet)' : ` (${lapsedList.length})`}</button
+        <button class="btn row-btn qd" disabled={lapsedList.length === 0} onclick={() => start(false, true)}
+          ><span>Lapsed</span><span class="qd-meta"
+            >{lapsedList.length ? `${lapsedList.length} missed` : 'none yet'}</span
+          ></button
         >
         {#each DRILLS as d (d.mode)}<button
-            class="btn row-btn"
+            class="btn row-btn qd"
             onclick={() => {
               nav.drillMode = d.mode;
               nav.go('drills');
-            }}>{d.label}</button
+            }}><span>{d.label}</span>{#if d.meta}<span class="qd-meta">{d.meta}</span>{/if}</button
           >{/each}
       </div>
     {/if}

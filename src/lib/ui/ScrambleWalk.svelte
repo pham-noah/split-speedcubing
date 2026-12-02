@@ -114,16 +114,33 @@
 
 <div class="walk">
   <div class="holder"><Cube3D stickers={pos} {anim} {size} {dur} /></div>
-  <div class="row" style="gap:8px;justify-content:center">
-    <button class="btn" style="min-width:56px" aria-label="Previous move" onclick={manual(back)}>‹</button>
-    <button class="btn" style="min-width:96px" onclick={manual(() => (playing = !playing))}>{playing ? 'Pause' : 'Play'}</button>
-    <button class="btn" style="min-width:56px" aria-label="Next move" onclick={manual(step)}>›</button>
-    <button class="btn" style="min-width:72px" aria-label="Start again" onclick={manual(() => seek(0))}>↺</button>
+  <div class="row" style="gap:6px;justify-content:center">
+    <!-- ‹ Play › are one transport and share one outline. "Restart" was a ↺ glyph sized like the words
+         around it, which read as a fifth peer of Play rather than the different act it is. -->
+    <div class="transport">
+      <button class="btn" aria-label="Previous move" onclick={manual(back)}>‹</button>
+      <button class="btn" style="min-width:88px" onclick={manual(() => (playing = !playing))}>{playing ? 'Pause' : 'Play'}</button>
+      <button class="btn" aria-label="Next move" onclick={manual(step)}>›</button>
+    </div>
+    <button class="btn" aria-label="Restart the walkthrough" onclick={manual(() => seek(0))}>Restart</button>
     {#if onClose}<button class="btn" onclick={onClose} aria-label="Hide the cube">Hide</button>{/if}
   </div>
 </div>
 
 <style>
   .walk { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  /* flex: none on purpose: as a shrinkable flex item the group was squeezed to 96px and the next-move
+     button overflowed its own box, so "Start again" drew on top of it */
+  .transport { display: flex; flex: none; }
+  .transport button { border-radius: 0; flex: none; }
+  .transport button:first-child {
+    border-radius: 10px 0 0 10px;
+    min-width: 44px;
+  }
+  .transport button:last-child {
+    border-radius: 0 10px 10px 0;
+    min-width: 44px;
+  }
+  .transport button + button { border-left: 0; }
   .holder { padding: 6px 0 2px; line-height: 0; }
 </style>

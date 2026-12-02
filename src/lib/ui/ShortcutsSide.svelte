@@ -81,6 +81,5 @@
       {/each}
     </div>
     <div class="row sp" style="padding:3px 0"><span class="mu">Tabs</span><kbd class="kbd">{tabKeys}</kbd></div>
-    <div class="mu">Arrow keys move between the buttons. Every key is rebindable in Settings.</div>
   </svelte:element>
 {/if}

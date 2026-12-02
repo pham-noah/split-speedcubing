@@ -370,12 +370,15 @@ a:focus-visible,
 .stats-dock {
   margin-top: auto;
 }
-/* The Solve stats as one bar instead of three cards. A separate class on purpose: `.stats-dock` is also
-   on Drills, where the same three-card shape has to stay. `.card.stats-bar`, not `.stats-bar`: the
-   phone block's `.card { padding: 12px }` comes later in this file and would otherwise win. */
+/* The bottom stats as one bar, on Solve and on Drills. Two cards holding one number each, 400 px wide
+   with the value in the top-left corner, is the shape that reads as filler; a bar with hairline
+   dividers reads as a readout. Cells are counted, not reserved: Solve has three, a two-stage drill has
+   two or three. `.card.stats-bar`, not `.stats-bar`: the phone block's `.card { padding: 12px }` comes
+   later in this file and would otherwise win. */
 .card.stats-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   padding: 7px 0;
   gap: 0;
   margin-top: auto;
@@ -592,6 +595,12 @@ a:focus-visible,
 h2[id] {
   scroll-margin-top: 56px;
 }
+/* Settings' nine section headings carried the same inline pair of properties; the size belongs with the
+   scroll margin that already knows what these headings are */
+main.page h2[id] {
+  margin: 0;
+  font-size: 1.15rem;
+}
 .cell {
   border-radius: 12px;
   border: 2px dashed #5e6779;
@@ -675,8 +684,13 @@ h2[id] {
   text-overflow: ellipsis;
 }
 .seg button.on {
-  background: var(--am);
-  color: var(--on-am);
+  /* Chosen is ink, not paint. A solid slab on every segment put five amber blocks on one settings
+     screen — the same block size as a primary button — so nothing led. The accent fills only what
+     acts: `.btn.p`, the pad while holding, the raised Solve tab. What is merely selected is tinted. */
+  background: var(--card);
+  background: color-mix(in srgb, var(--am) 16%, transparent);
+  color: var(--am);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--am) 42%, transparent);
 }
 /* six swatches in one row: wrapped as flex, the sixth fell onto a line of its own */
 .accents {
@@ -1529,9 +1543,10 @@ nav[aria-label='Main'] > .brand {
 }
 /* the chip of the section you are looking at */
 .secnav button.on {
-  background: var(--am);
-  border-color: var(--am);
-  color: var(--on-am);
+  background: var(--card);
+  background: color-mix(in srgb, var(--am) 16%, transparent);
+  border-color: color-mix(in srgb, var(--am) 42%, transparent);
+  color: var(--am);
 }
 /* opening a case scrolls the panel to the top: leave the header a margin to breathe */
 #case-panel {
@@ -1965,12 +1980,26 @@ nav > button.on svg {
   align-items: flex-end;
   gap: 12px;
 }
-/* the counts stay on the row's own line: in the narrow right-hand column "· 57 new" used to wrap and
-   leave "new" hanging under the bar */
 .prow-n {
   font-size: 0.74rem;
   white-space: nowrap;
   margin-left: auto;   /* if the row does have to wrap, the counts stay right-aligned, not ragged left */
+}
+/* Quick drills: the name, then what it does, right-aligned. Three rows used to carry the explanation
+   inside the label and three carried none, so the list read as six different kinds of thing. `.row-btn`
+   is a block because its rows are one string of text; this one has two, so it has to be a flex row. */
+.btn.row-btn.qd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qd-meta {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mu);
+  white-space: nowrap;
 }
 .t-grid,
 .t-main,
