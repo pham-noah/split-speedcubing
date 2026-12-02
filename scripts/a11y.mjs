@@ -37,7 +37,26 @@ async function audit(page, screen) {
       findings.set(key, seen);
     }
   }
-  return result.violations.length;
+
+  // axe has no rule for this one: an element that says aria-live but is display:none, visibility:hidden or under
+  // aria-hidden tells the accessibility tree nothing. The timer's announcements live in exactly such a .sr region,
+  // so the check is one CSS line away from silencing the whole clock.
+  const dead = await page.evaluate(() =>
+    [...document.querySelectorAll('[aria-live]')]
+      .filter((el) => {
+        const cs = getComputedStyle(el);
+        return cs.display === 'none' || cs.visibility === 'hidden' || !!el.closest('[aria-hidden="true"]');
+      })
+      .map((el) => `${el.tagName.toLowerCase()}.${el.className || '-'} [aria-live=${el.getAttribute('aria-live')}]`),
+  );
+  for (const where of dead) {
+    const key = `live-region-hidden|${where}`;
+    const seen = findings.get(key) ?? { impact: 'serious', help: 'A live region the accessibility tree cannot see announces nothing', summary: 'display:none, visibility:hidden or inside aria-hidden', screens: new Set() };
+    seen.screens.add(screen);
+    findings.set(key, seen);
+  }
+
+  return result.violations.length + dead.length;
 }
 
 const browser = await launch();
