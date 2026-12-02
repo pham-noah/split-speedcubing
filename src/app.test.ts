@@ -266,4 +266,29 @@ describe('whole app in a simulated browser', () => {
     expect(Number(history())).toBe(before + 1);              // the solve was recorded…
     expect(document.querySelector('[role=radiogroup]')).toBeNull();   // …and Sessions did not open
   });
+
+  // …and neither does the press that ends a phase, which used to mark and click through in one gesture
+  it('a phase tap does not also press what is behind it', async () => {
+    const { store } = await import('./lib/store.svelte');
+    store.update({ splits: true });
+    await tick(); await wait(20); flushSync();
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', bubbles: true })); await wait(350); flushSync();
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Space', bubbles: true })); await tick(); await wait(400);
+    const scramble = q('.scr')!.textContent;
+    const fresh = byText('New scramble')!;
+
+    fresh.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, button: 0 })); await tick(); await wait(20); flushSync();
+    const phases = [...document.querySelectorAll('.sp-ph')].map(e => e.className);
+    expect(phases[0]).toContain('done');                      // the tap closed CROSS…
+    expect(phases[1]).toContain('now');
+    fresh.dispatchEvent(new MouseEvent('click', { bubbles: true })); await tick(); await wait(60); flushSync();
+    expect(q('.scr')!.textContent).toBe(scramble);           // …without swapping the scramble under it
+
+    // three marks are in, so the next press stops and saves the solve (a mark closer than the pad's
+    // 120 ms gap is swallowed, so give the tap time to settle first)
+    await wait(160);
+    for (let i = 0; i < 3; i++) { press('Space'); await tick(); await wait(160); flushSync(); }
+    expect(q('.big')!.textContent).toContain('Hold to start');
+  });
 });

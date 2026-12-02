@@ -79,7 +79,10 @@
   $effect(() => {
     const total = list.length;
     if (visible >= total) return;
-    const idle = (window as any).requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 120));
+    const idle: (fn: () => void) => number =
+      typeof window.requestIdleCallback === 'function'
+        ? (fn) => window.requestIdleCallback(fn)
+        : (fn) => window.setTimeout(fn, 120);
     let stop = false;
     const grow = () => {
       if (stop || visible >= total) return;

@@ -340,14 +340,16 @@
     <div class="card hero">
       <!-- the biggest number on the page is what you can actually do next: with nothing due, leading
            with "0" while 21 new cases sit beside it reads as an empty app -->
-      <div class="mu">{hero.label}</div>
-      <div class="row" style="align-items:baseline;gap:8px;flex:none">
-        <span class="n mono" style="flex:none">{hero.n}</span><span class="mu" style="flex:none">{hero.unit}</span>
-      </div>
       {#if list.length}
+        <div class="mu">{hero.label}</div>
+        <div class="row" style="align-items:baseline;gap:8px;flex:none">
+          <span class="n mono" style="flex:none">{hero.n}</span><span class="mu" style="flex:none">{hero.unit}</span>
+        </div>
         <div class="mu">{hero.sub}</div>
         <button class="btn p big-cta" onclick={() => start()}>{hero.cta}</button>
       {:else}
+        <!-- an empty set has nothing due and nothing learned, so a hero count would read "All caught up ·
+             0 cases" over the sentence that says the set is empty -->
         <div class="empty" style="padding:10px 0 0">
           <b>No {set} cases yet</b>Open the Library, ZBLL tab, and import your own algorithm list to train them.
         </div>
@@ -355,19 +357,27 @@
     </div>
 
     {#if store.shown('home.stats')}
-      <div class="row">
-        <div class="card">
-          <div class="mu">Recognition</div>
-          <div class="mono" style="font-weight:800;font-size:1.5rem;margin-top:4px">{formatTime(week.recog)}</div>
-          <div class="mu">avg this week</div>
+      {#if week.n}
+        <div class="row">
+          <div class="card">
+            <div class="mu">Recognition</div>
+            <div class="mono" style="font-weight:800;font-size:1.5rem;margin-top:4px">{formatTime(week.recog)}</div>
+            <div class="mu">avg this week</div>
+          </div>
+          <div class="card">
+            <div class="mu">Execution</div>
+            <div class="mono" style="font-weight:800;font-size:1.5rem;margin-top:4px">{formatTime(week.exec)}</div>
+            <div class="mu">avg this week</div>
+          </div>
         </div>
-        <div class="card">
-          <div class="mu">Execution</div>
-          <div class="mono" style="font-weight:800;font-size:1.5rem;margin-top:4px">{formatTime(week.exec)}</div>
-          <div class="mu">avg this week</div>
+      {:else}
+        <!-- two identical cards holding one dash each, then a centred line explaining the dashes: with
+             nothing measured, one card can say what will appear here and when -->
+        <div class="card" aria-label="Recognition and execution averages">
+          <div class="mu">Recognition and execution</div>
+          <div style="margin-top:4px">No timed attempts this week yet. One training session fills both.</div>
         </div>
-      </div>
-      {#if !week.n}<div class="mu" style="text-align:center">Your averages appear here after your first training session.</div>{/if}
+      {/if}
     {/if}
 
     <div class="card" aria-label="Last 30 days">

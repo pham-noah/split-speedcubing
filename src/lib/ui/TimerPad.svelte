@@ -151,8 +151,11 @@
       // one gesture for the whole solve: with split timing on, the press that used to stop ends the phase
       // it lands in, and only the press after the last mark stops
       const act = runningPress({ splits, marks: marks.length, twoPress, marked });
-      if (act === 'recog') { recog = performance.now() - t0; marked = true; return; }
-      if (act === 'mark') { mark(); return; }
+      // Every press in a run is a gesture for the clock, and the browser still fires a click for it on
+      // whatever sits under the finger. Marking a phase without the guard meant a tap over "New
+      // scramble" ended CROSS *and* swapped the scramble the solve was being timed against.
+      if (act === 'recog') { recog = performance.now() - t0; marked = true; swallowClick = true; return; }
+      if (act === 'mark') { mark(); swallowClick = true; return; }
       const ms = performance.now() - t0;
       cancelAnimationFrame(raf);
       st = 'idle';
@@ -350,7 +353,7 @@
     background: rgba(255, 255, 255, 0.14);
   }
   .sp-ph.now {
-    color: #1a1200;
+    color: var(--on-am);
     background: var(--am);
   }
   .split-undo {

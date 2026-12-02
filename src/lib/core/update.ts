@@ -76,12 +76,11 @@ export function releaseFrom(json: unknown, currentVersion: string, kind: 'web' |
 }
 
 export async function look(currentVersion: string, kind: 'web' | 'android' | 'desktop', timeoutMs = 8000): Promise<Check> {
-  const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), timeoutMs);
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
       headers: { Accept: 'application/vnd.github+json' },
-      signal: ac.signal,
+      // a deadline, not a controller plus a timer to clean up: the signal owns its own clock
+      signal: AbortSignal.timeout(timeoutMs),
       cache: 'no-store',
     });
     // 404/403: a private repo looks like this from an anonymous request, which is not a network fault
@@ -89,9 +88,8 @@ export async function look(currentVersion: string, kind: 'web' | 'android' | 'de
     if (!r.ok) return { kind: 'failed' };
     return releaseFrom(await r.json(), currentVersion, kind);
   } catch {
+    // offline, or the deadline fired (a TimeoutError, not an AbortError): both are "no answer"
     return { kind: 'failed' };
-  } finally {
-    clearTimeout(timer);
   }
 }
 

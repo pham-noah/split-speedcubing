@@ -228,10 +228,10 @@
           />
         </div>
         {#if !solves.length}
+          <!-- the pad already says "Hold to start", then "Release!", then "Tap to stop": printing those
+               three steps underneath it repeats what the screen is already showing -->
           <div class="empty" style="padding:0">
-            <b>Ready for your first solve</b><span class="empty-how"
-              >Hold until it says Release, let go to start, tap to stop.</span
-            >
+            <b>Ready for your first solve</b>
           </div>
         {/if}
         {#if store.shown('solve.penalties')}
