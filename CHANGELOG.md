@@ -2,6 +2,27 @@
 
 All notable changes to Split. Format based on [Keep a Changelog](https://keepachangelog.com); versions follow [SemVer](https://semver.org).
 
+## [0.11.0] - 2026-12-03
+
+Every screen checked in a real browser, and the polish the last pass only half-finished.
+
+### Added
+- **The accessibility audit runs in Chrome, not jsdom.** `npm run audit:a11y` builds the app, serves it, walks
+  Solve, Train, Library, Drills, Settings, a Library case sheet and a running session at 1280×950 and 360×800
+  against WCAG 2.1 A/AA plus best-practice rules, and fails on serious findings only. CI runs it beside `e2e`.
+- **2x2 Ortega case tables.** Seven OLL and six PBL cases with their algorithms, taken from speedcubedb and
+  re-proved against the app's own simulator before they are written, plus a diagram that draws a case from its
+  algorithm instead of from a stored picture. Groundwork for the 2x2 trainer: the tables are not exposed in the
+  UI yet.
+
+### Changed
+- **Library marks done work quietly.** A mastered case is the calm state; the accent is kept for what acts.
+- **Panel type carries its rank with weight,** at 600, instead of a louder colour.
+
+### Fixed
+- **A phase tap no longer presses the button under it.** The split pad's tap stops the clock and nothing else.
+- **A live region hidden from the accessibility tree fails the audit** instead of passing silently.
+
 ## [0.10.0] - 2026-11-24
 
 A split you no longer have to aim at, and two passes over the screens that were guessing about themselves.
