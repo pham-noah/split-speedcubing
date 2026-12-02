@@ -595,18 +595,22 @@
             </div>
           {/if}
 
-          <div class="seg filters" role="group" aria-label="Filter by progress">
-            {#each [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['mastered', 'Mastered'], ['due', 'Due']] as [v, l] (v)}
-              <button class:on={show === v} aria-pressed={show === v} onclick={() => (show = v as typeof show)}>{l}</button>
-            {/each}
+          <!-- the set above is a mode; these two are secondary, so on a wide window they share a row
+               instead of stacking three full-width bars between the title and the first case -->
+          <div class="filters-row">
+            <div class="seg filters" role="group" aria-label="Filter by progress">
+              {#each [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['mastered', 'Mastered'], ['due', 'Due']] as [v, l] (v)}
+                <button class:on={show === v} aria-pressed={show === v} onclick={() => (show = v as typeof show)}>{l}</button>
+              {/each}
+            </div>
+            <input
+              placeholder="Search a case (name or code)"
+              value={q}
+              oninput={(e) => (q = e.currentTarget.value)}
+              aria-label="Search cases"
+              class="search"
+            />
           </div>
-          <input
-            placeholder="Search a case (name or code)"
-            value={q}
-            oninput={(e) => (q = e.currentTarget.value)}
-            aria-label="Search cases"
-            class="search"
-          />
           {#if list.length}
             <div class="mu">{counter}</div>
             <div class="grid">
@@ -751,7 +755,9 @@
         {#if sel}
           <Deltas times={store.card(sel.id).attempts.map(tExec)} title="Recent attempts on this case" />
         {:else}
-          <div class="mu">Open a case to see its attempts here.</div>
+          <!-- the rail's first block is a card when a case is open, so its empty state is one too;
+               as bare text it read as the first line of the shortcut list below it -->
+          <div class="card mu">Open a case to see its attempts here.</div>
         {/if}
         <ShortcutsSide view="lib" inline />
       </aside>
@@ -761,8 +767,22 @@
 
 <style>
   /* group chips: the name on top, mastered/total under it, wide enough not to truncate */
+  /* A wrapping flex row grew the leftover cells: F2L's seven groups broke 6+1 and the two on the
+     second row stretched to half the panel. A grid gives every cell the same width and lets the
+     column count follow the width. */
+  .seg.groups {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  /* a phone cannot hold seven columns; two apiece, and the odd one out keeps its half width */
+  @media (max-width: 899px) {
+    .seg.groups {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .seg.groups button {
-    flex: 1 1 132px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -775,7 +795,10 @@
   .seg.groups button .mu {
     font-size: 0.7rem;
   }
+  /* `.on` is a tint now, not a fill: `--on-am` is ink for solid amber and would leave the count
+     almost invisible on the tint */
   .seg.groups button.on .mu {
-    color: var(--on-am);
+    color: inherit;
+    opacity: 0.72;
   }
 </style>

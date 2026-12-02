@@ -465,6 +465,41 @@ a:focus-visible,
     max-width: none;
   }
 }
+/* Library: the set is a mode, the progress filter is a modifier, the search is a query. Three bars of
+   equal width said they were three of the same thing; on a wide window the two secondary controls
+   share a row, and on a phone they wrap back to one each (the thumb targets are already full width). */
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* the filter takes what its labels need ("Mastered" was ellipsing at 88px a button) and the search
+   keeps a fixed comfortable width; below the wrap point they each take the full row */
+/* `.seg button` is `flex: 1 1 0`, so the seg reports a tiny intrinsic width and its labels ellipsis as
+   soon as it shares a row; here the buttons size to their labels and the search takes what is left */
+.filters-row .seg.filters {
+  flex: 0 0 auto;
+}
+.filters-row .seg.filters button {
+  flex: 0 0 auto;
+  padding: 0 14px;
+}
+.filters-row .search {
+  flex: 1 1 320px;
+  min-width: 200px;
+}
+/* below the wrap point the filter is the full row again and its buttons divide it equally */
+@media (max-width: 899px) {
+  .filters-row .seg.filters {
+    width: 100%;
+  }
+  .filters-row .seg.filters button {
+    flex: 1 1 0;
+    /* five labels in 362px: "Mastered" needs the smaller step or it ellipsises to "Master…" */
+    padding: 0 4px;
+    font-size: 0.78rem;
+  }
+}
 
 .big {
   position: relative;
