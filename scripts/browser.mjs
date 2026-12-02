@@ -1,12 +1,43 @@
 // Shared helper for the browser scripts. Point CHROME_PATH at Chrome/Chromium (CHROME_ARGS adds launch flags).
 import puppeteer from 'puppeteer-core';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+// Some of these machines have no installed Chrome at all and only Playwright's browser cache, so
+// CHROME_PATH on every run is friction that hides the real failure. Take the newest chromium-* the
+// cache holds instead; a system Chrome, when there is one, is still tried first.
+function cachedChromium() {
+  const roots = [
+    process.env.PLAYWRIGHT_BROWSERS_PATH,
+    process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'ms-playwright'),
+    join(homedir(), '.cache', 'ms-playwright'),
+    join(homedir(), 'Library', 'Caches', 'ms-playwright'),
+  ].filter(Boolean);
+  for (const root of roots) {
+    let entries;
+    try {
+      entries = readdirSync(root);
+    } catch {
+      continue;
+    }
+    const builds = entries.filter((e) => /^chromium-\d+$/.test(e)).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
+    for (const build of builds) {
+      for (const rel of ['chrome-win64/chrome.exe', 'chrome-linux64/chrome', 'chrome-linux/chrome', 'chrome-mac/Chromium.app/Contents/MacOS/Chromium']) {
+        const path = join(root, build, rel);
+        if (existsSync(path)) return path;
+      }
+    }
+  }
+  return null;
+}
 
 const CANDIDATES = [
   process.env.CHROME_PATH,
   '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  cachedChromium(),
 ].filter(Boolean);
 
 export async function launch() {

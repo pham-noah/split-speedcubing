@@ -54,12 +54,13 @@ npm run dev             # http://localhost:5173
 npm test                # 847 tests in 28 files
 npm run check           # svelte-check: types
 npm run lint            # eslint
+npm run audit:a11y      # axe-core in Chrome: every screen, phone and desktop, fails on serious
 npm run e2e             # 52 real-browser checks against a build on :4173
 npm run e2e:offline     # 55: the same suite plus the three that need the worker, on :4174
 npm run version:check   # package.json, Cargo.toml, tauri.conf.json, build.gradle and the changelog agree
 ```
 
-`npm run e2e` drives a real Chrome against a preview server that has to be up already:
+`npm run e2e` and `npm run audit:a11y` drive a real Chrome against a preview server that has to be up already:
 
 ```bash
 npm run build:web && npm run preview     # :4173, in another terminal
@@ -182,7 +183,9 @@ their own set here.
 
 - Algorithms are machine-checked starting points, not a claim about what you like executing. Swap the default per
   case in the Library.
-- Not yet used on a real phone for a full session, and no TalkBack/screen-reader pass.
+- Not yet used on a real phone for a full session, and no TalkBack pass on a device. `npm run audit:a11y`
+  runs axe-core in a real Chrome on every screen at phone and desktop size — roles, names, contrast, label-in-name —
+  but a screen reader speaking the timer is not the same test as an audit of the tree.
 - Personalising the schedule is a few seconds of work, not an instant: 3.1 s for 2 512 usable reviews in Chrome.
   It runs off the UI thread, and the worst frame measured during that run was 100 ms, so the timer keeps running
   but a phone will feel it.

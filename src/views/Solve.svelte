@@ -150,7 +150,7 @@
             onclick={() => {
               if (!store.timerRunning) sessions = true;
             }}
-            aria-label="Sessions. Current: {store.session.name}">{EVENT_NAME[event]} ·
+            aria-label="{EVENT_NAME[event]} · {store.session.name}. Open sessions">{EVENT_NAME[event]} ·
             <span class="chip-name">{store.session.name}</span> ▾</button
           >
           <button class="btn history-btn" aria-disabled={store.timerRunning}
