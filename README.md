@@ -15,6 +15,7 @@ One Svelte 5 + TypeScript codebase, three shells: Android, desktop, browser/PWA.
 <img alt="854 tests passing" src="docs/readme/badge-tests.svg">
 <a href="LICENSE"><img alt="GPL-3.0-or-later" src="docs/readme/badge-licence.svg"></a>
 <img alt="No account, no telemetry" src="docs/readme/badge-privacy.svg">
+<a href="https://discord.gg/tz42eZyNtD"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?style=flat&labelColor=555&logo=discord&logoColor=white"></a>
 </p>
 
 <p align="center">
